@@ -29,7 +29,7 @@ async function run() {
 
   // Click Explore Demo / Presentation Mode
   console.log('Logging in with Demo mode...');
-  const demoButton = await page.waitForSelector('text=Explore Demo / Presentation Mode');
+  const demoButton = page.getByRole('button', { name: 'Explore demo', exact: true });
   await demoButton.click();
   await page.waitForTimeout(2000);
 

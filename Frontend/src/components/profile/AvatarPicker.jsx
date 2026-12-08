@@ -98,7 +98,7 @@ export const AvatarPicker = () => {
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             {isCustomMode ? 'Personal image uploaded' : activePreset.alt}
           </p>
-          <span className="inline-block mt-1.5 px-2 py-0.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold rounded-md">
+          <span className="inline-block mt-1.5 px-2 py-0.5 bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 text-[10px] font-bold rounded-md">
             Active Everywhere
           </span>
         </div>

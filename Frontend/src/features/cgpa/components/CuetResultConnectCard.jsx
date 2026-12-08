@@ -58,20 +58,11 @@ export const CuetResultConnectCard = ({
               <GraduationCap className="w-6 h-6" />
             </div>
             <div>
-              <div className="flex items-center space-x-2">
-                <span className="text-[11px] font-extrabold uppercase tracking-widest text-brand-600 dark:text-brand-400">
-                  Official Academic Integration
-                </span>
-                <span className="px-2 py-0.5 text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 rounded-full flex items-center space-x-1">
-                  <ShieldCheck className="w-3 h-3" />
-                  <span>100% Zero Password</span>
-                </span>
-              </div>
               <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight mt-0.5">
-                Import from CUET Result Portal
+                Import CUET results
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-xl">
-                Log into your official CUET student portal in your browser, view the result page source (<code className="text-brand-600 font-mono">Ctrl+U</code>), and paste or upload it here.
+                Paste the published result page source or upload its HTML file.
               </p>
             </div>
           </div>

@@ -1,4 +1,5 @@
-import React, { Suspense, lazy } from 'react';
+import React, { lazy } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
@@ -9,17 +10,17 @@ import { AppShell } from './components/layout/AppShell';
 import { AuthPage } from './pages/AuthPage';
 import { ResetPasswordPage } from './pages/ResetPasswordPage';
 import { OnboardingModal } from './components/auth/OnboardingModal';
-import { DashboardPage } from './pages/DashboardPage';
-import { RoutinePage } from './pages/RoutinePage';
-import { AttendancePage } from './pages/AttendancePage';
-import { AssessmentsPage } from './pages/AssessmentsPage';
-import { CGPAPage } from './pages/CGPAPage';
-import { TuitionPage } from './pages/TuitionPage';
-import { ExpensesPage } from './pages/ExpensesPage';
-import { FocusPage } from './pages/FocusPage';
-import { SettingsPage } from './pages/SettingsPage';
 
-// Lazy load MathToolsPage to optimize bundle
+const DashboardPage = lazy(() => import('./pages/DashboardPage').then(module => ({ default: module.DashboardPage })));
+const RoutinePage = lazy(() => import('./pages/RoutinePage').then(module => ({ default: module.RoutinePage })));
+const AttendancePage = lazy(() => import('./pages/AttendancePage').then(module => ({ default: module.AttendancePage })));
+const AssessmentsPage = lazy(() => import('./pages/AssessmentsPage').then(module => ({ default: module.AssessmentsPage })));
+const CGPAPage = lazy(() => import('./pages/CGPAPage').then(module => ({ default: module.CGPAPage })));
+const TuitionPage = lazy(() => import('./pages/TuitionPage').then(module => ({ default: module.TuitionPage })));
+const ExpensesPage = lazy(() => import('./pages/ExpensesPage').then(module => ({ default: module.ExpensesPage })));
+const FocusPage = lazy(() => import('./pages/FocusPage').then(module => ({ default: module.FocusPage })));
+const SettingsPage = lazy(() => import('./pages/SettingsPage').then(module => ({ default: module.SettingsPage })));
+
 const MathToolsPage = lazy(() => import('./pages/MathToolsPage'));
 
 const ProtectedRoute = ({ children }) => {
@@ -36,57 +37,45 @@ const ProtectedRoute = ({ children }) => {
 
 export const App = () => {
   return (
-    <AuthProvider>
-      <ThemeProvider>
-        <ToastProvider>
-          <DataProvider>
-            <HashRouter>
-              <Routes>
-                <Route path="/login" element={<AuthPage />} />
-                <Route path="/reset-password" element={<ResetPasswordPage />} />
+    <MotionConfig reducedMotion="user" transition={{ duration: 0.2, ease: 'easeOut' }}>
+      <AuthProvider>
+        <ThemeProvider>
+          <ToastProvider>
+            <DataProvider>
+              <HashRouter>
+                <Routes>
+                  <Route path="/login" element={<AuthPage />} />
+                  <Route path="/reset-password" element={<ResetPasswordPage />} />
 
-                <Route
-                  path="/"
-                  element={
-                    <ProtectedRoute>
-                      <AppShell />
-                    </ProtectedRoute>
-                  }
-                >
-                  <Route index element={<DashboardPage />} />
-                  <Route path="routine" element={<RoutinePage />} />
-                  <Route path="attendance" element={<AttendancePage />} />
-                  <Route path="assessments" element={<AssessmentsPage />} />
-                  <Route path="cgpa" element={<CGPAPage />} />
-                  <Route path="tuition" element={<TuitionPage />} />
-                  <Route path="expenses" element={<ExpensesPage />} />
-                  <Route path="focus" element={<FocusPage />} />
                   <Route
-                    path="math-tools"
+                    path="/"
                     element={
-                      <Suspense fallback={<div className="p-8 text-center text-xs text-slate-400">Loading Math Tools...</div>}>
-                        <MathToolsPage />
-                      </Suspense>
+                      <ProtectedRoute>
+                        <AppShell />
+                      </ProtectedRoute>
                     }
-                  />
-                  <Route
-                    path="app/math-tools"
-                    element={
-                      <Suspense fallback={<div className="p-8 text-center text-xs text-slate-400">Loading Math Tools...</div>}>
-                        <MathToolsPage />
-                      </Suspense>
-                    }
-                  />
-                  <Route path="settings" element={<SettingsPage />} />
-                </Route>
+                  >
+                    <Route index element={<DashboardPage />} />
+                    <Route path="routine" element={<RoutinePage />} />
+                    <Route path="attendance" element={<AttendancePage />} />
+                    <Route path="assessments" element={<AssessmentsPage />} />
+                    <Route path="cgpa" element={<CGPAPage />} />
+                    <Route path="tuition" element={<TuitionPage />} />
+                    <Route path="expenses" element={<ExpensesPage />} />
+                    <Route path="focus" element={<FocusPage />} />
+                    <Route path="math-tools" element={<MathToolsPage />} />
+                    <Route path="app/math-tools" element={<MathToolsPage />} />
+                    <Route path="settings" element={<SettingsPage />} />
+                  </Route>
 
-                <Route path="*" element={<Navigate to="/" replace />} />
-              </Routes>
-            </HashRouter>
-          </DataProvider>
-        </ToastProvider>
-      </ThemeProvider>
-    </AuthProvider>
+                  <Route path="*" element={<Navigate to="/" replace />} />
+                </Routes>
+              </HashRouter>
+            </DataProvider>
+          </ToastProvider>
+        </ThemeProvider>
+      </AuthProvider>
+    </MotionConfig>
   );
 };
 

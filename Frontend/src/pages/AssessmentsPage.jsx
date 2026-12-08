@@ -1,3 +1,4 @@
+import { PageHeading } from '../components/common/PageHeading';
 import React, { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -283,12 +284,11 @@ export const AssessmentsPage = () => {
 
   return (
     <div className="space-y-6 min-w-0">
-      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+      <div className="flex flex-col gap-4">
         <div>
-          <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center space-x-2"><FileCheck2 className="w-6 h-6 text-brand-500" /><span>Class Tests, Assignments & Exams</span></h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Timed tests and exams, submission deadlines, materials, and calendar sync</p>
+          <PageHeading title="Assessments" description="Manage class tests, assignments, exam dates, and submission deadlines." />
         </div>
-        <div className="flex flex-col sm:flex-row sm:items-center gap-3 min-w-0">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 min-w-0">
           <div className="max-w-full overflow-x-auto pb-1">
             <Tabs tabs={[
               { id: 'all', label: 'All Events', count: assessments.length },
@@ -336,7 +336,7 @@ export const AssessmentsPage = () => {
               <div className="min-w-0">
                 <div className="flex items-center justify-between gap-3">
                   <Badge variant={assessment.type === 'CT' ? 'amber' : isAssignment ? 'cyan' : 'rose'}>{assessment.type === 'CT' ? 'CLASS TEST' : assessment.type.toUpperCase()}</Badge>
-                  <div className="flex items-center gap-2">
+                  <div className="flex min-w-0 items-center gap-2">
                     {hasCalendarEvent ? (
                       <a
                         href={assessment.googleCalendarEventUrl || 'https://calendar.google.com'}
@@ -359,7 +359,7 @@ export const AssessmentsPage = () => {
                         <span>Sync</span>
                       </button>
                     ) : null}
-                    <span className="text-xs font-bold text-slate-500 dark:text-slate-400 truncate">{assessment.courseId}{assessment.courseTitle ? ` · ${assessment.courseTitle}` : ''}</span>
+                    <span className="text-xs font-bold text-slate-500 dark:text-slate-400 break-words min-w-0">{assessment.courseId}{assessment.courseTitle ? ` · ${assessment.courseTitle}` : ''}</span>
                   </div>
                 </div>
                 <h3 className="text-base font-bold text-slate-900 dark:text-white mt-2 leading-snug">{assessment.title}</h3>

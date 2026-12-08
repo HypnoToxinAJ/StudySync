@@ -1,3 +1,4 @@
+import { PageHeading } from '../components/common/PageHeading';
 import React, { useState } from 'react';
 import {
   Wallet,
@@ -125,13 +126,7 @@ export const ExpensesPage = () => {
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center space-x-2">
-            <Wallet className="w-6 h-6 text-brand-500" />
-            <span>Expense & Financial Ledger</span>
-          </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            Track 4 fixed student accounts, monthly expense budget, and due/borrow records with atomic balance reconciliation
-          </p>
+          <PageHeading title="Finances" description="Track account balances, monthly spending, and money owed." />
         </div>
 
         <button
@@ -144,8 +139,8 @@ export const ExpensesPage = () => {
         </button>
       </div>
 
-      {/* GRADIENT HERO CARD: Total Net Available Balance */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-brand-600 via-indigo-600 to-purple-700 text-white shadow-xl relative overflow-hidden">
+      {/* GRADIENT HERO CARD: Total available balance */}
+      <div className="p-6 sm:p-8 finance-summary rounded-3xl text-white shadow-sm relative overflow-hidden">
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <span className="text-[11px] font-black uppercase tracking-widest text-brand-100 opacity-90">
@@ -187,7 +182,7 @@ export const ExpensesPage = () => {
           <h4 className="text-xs font-black uppercase tracking-wider text-slate-400">
             Standard Accounts (4)
           </h4>
-          <span className="text-[11px] text-slate-400">Reconciled strictly via transactions</span>
+          <span className="text-[11px] text-slate-400">Balances from recorded transactions</span>
         </div>
         <CompactAccountCards
           accounts={summary.accounts}
@@ -277,8 +272,8 @@ export const ExpensesPage = () => {
                     <div className="flex items-center space-x-3.5 min-w-0">
                       <div className={`p-2.5 rounded-2xl shrink-0 ${
                         isIncome
-                          ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400'
-                          : 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400'
+                          ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-400'
+                          : 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400'
                       }`}>
                         {isIncome ? <ArrowDownLeft className="w-5 h-5" /> : <ArrowUpRight className="w-5 h-5" />}
                       </div>
@@ -310,7 +305,7 @@ export const ExpensesPage = () => {
                     <div className="flex items-center space-x-3 shrink-0">
                       <div className="text-right">
                         <span className={`text-sm sm:text-base font-black ${
-                          isIncome ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-900 dark:text-white'
+                          isIncome ? 'text-emerald-800 dark:text-emerald-400' : 'text-slate-900 dark:text-white'
                         }`}>
                           {isIncome ? `+${formatBDT(tx.amount)}` : `-${formatBDT(tx.amount)}`}
                         </span>

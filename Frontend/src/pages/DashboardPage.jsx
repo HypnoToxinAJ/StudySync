@@ -1,7 +1,5 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faDiscord, faGithub, faGoogleDrive, faLinkedin, faStackOverflow, faXTwitter } from '@fortawesome/free-brands-svg-icons';
 import {
   Sparkles,
   Calendar,
@@ -10,23 +8,25 @@ import {
   Pill,
   FileCheck2,
   GraduationCap,
-  Banknote,
-  Wallet,
   Zap,
   Calculator,
+  Play,
   Plus,
   Pin,
   ExternalLink,
   Trash2,
   Edit2,
   RefreshCw,
-  Eye,
   RotateCcw,
   CheckCircle2,
   Search,
   AlertTriangle,
   CheckCheck
 } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { AcademicTrend } from '../components/common/AcademicTrend';
+import { DailySchedule } from '../components/common/DailySchedule';
+import '../styles/dashboard.css';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
 import { StatCard } from '../components/common/StatCard';
@@ -38,8 +38,7 @@ import { ShortcutIconResolver } from '../components/common/shortcutIconResolver'
 import { mockQuotes } from '../data/mockData';
 import { shortcutService } from '../services/shortcutService';
 import { cgpaService } from '../services/cgpaService';
-import { tuitionService } from '../services/tuitionService';
-import { expenseService } from '../services/expenseService';
+import { getAssessmentDateTime } from '../utils/assessmentUtils';
 import { attendanceService } from '../services/attendanceService';
 
 export const DashboardPage = () => {
@@ -56,21 +55,15 @@ export const DashboardPage = () => {
     notes,
     addNote,
     updateNote,
-    togglePinNote,
-    archiveNote,
-    toggleChecklistItem,
     medications,
     addMedication,
     updateMedication,
-    toggleMedicationStatus,
-    logMedicationDose,
     tasks,
     toggleTask,
     addTask,
     courses,
     routines,
-    assessments,
-    focusData
+    assessments
   } = useData();
 
   // Quote State
@@ -118,7 +111,7 @@ export const DashboardPage = () => {
 
   // Greeting calculation
   const hour = new Date().getHours();
-  const greeting = hour < 12 ? 'Good Morning' : hour < 18 ? 'Good Afternoon' : 'Good Evening';
+  const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
 
   // Key metrics calculation
   const todayName = new Date().toLocaleDateString('en-US', { weekday: 'long' });
@@ -133,12 +126,12 @@ export const DashboardPage = () => {
     const stats = attendanceService.calculateAttendanceStats(c);
     return stats.hasDeductionRisk || stats.isLimitReached;
   });
-  const attendanceRisks = coursesNeedingAttention;
-  const upcomingAssessments = assessments.filter(a => a.date >= new Date().toISOString().split('T')[0]);
 
-  const { cgpa } = cgpaService.calculateOverallCGPA();
-  const tuitionAnalytics = tuitionService.getAnalytics();
-  const financialSummary = expenseService.getFinancialSummary();
+  const upcomingAssessments = assessments.filter(item => (getAssessmentDateTime(item)?.slice(0, 10) || item.deadlineDate || item.date) >= todayDate);
+
+  const { cgpa, trendData, totalCredits } = cgpaService.calculateOverallCGPA();
+
+
 
   const categories = ['All', ...new Set(shortcuts.map(s => s.category))];
   const filteredShortcuts = shortcuts.filter(s => {
@@ -169,27 +162,6 @@ export const DashboardPage = () => {
     amber: 'bg-amber-500/10 border-amber-500/25 text-amber-800 dark:text-amber-100',
     rose: 'bg-rose-500/10 border-rose-500/25 text-rose-800 dark:text-rose-100',
     violet: 'bg-violet-500/10 border-violet-500/25 text-violet-800 dark:text-violet-100',
-  };
-
-  const shortcutBrandIcons = {
-    github: faGithub,
-    'google-drive': faGoogleDrive,
-    linkedin: faLinkedin,
-    discord: faDiscord,
-    'x-twitter': faXTwitter,
-    'stack-overflow': faStackOverflow,
-  };
-
-  const renderShortcutIcon = (shortcut) => {
-    if (shortcut?.icon?.type === 'brand') {
-      const brandIcon = shortcutBrandIcons[shortcut.icon.name];
-      if (brandIcon) {
-        return <FontAwesomeIcon icon={brandIcon} className="w-4 h-4 text-white" />;
-      }
-    }
-
-    const label = shortcut?.displayName || shortcut?.name || 'SC';
-    return <span className="text-[11px] font-extrabold text-white">{label.slice(0, 2).toUpperCase()}</span>;
   };
 
   const openNoteComposer = (note = null) => {
@@ -300,64 +272,168 @@ export const DashboardPage = () => {
   };
 
   return (
-    <div className="space-y-8">
-      {/* Header Greeting Banner */}
-      <div className="relative overflow-hidden p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-brand-700 via-brand-600 to-indigo-800 text-white shadow-xl shadow-brand-500/20">
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-          <div>
-            <div className="flex items-center space-x-2 text-brand-200 text-xs font-semibold uppercase tracking-widest mb-1">
-              <Sparkles className="w-4 h-4 text-cyan-300" />
-              <span>Academic Workspace</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              {greeting}, {user?.name || 'Student'}!
-            </h2>
-            <p className="mt-1 text-sm text-brand-100 max-w-xl">
-              {user?.university || 'University'} • {user?.department || 'Department'} ({user?.semester || 'Semester'})
-            </p>
+    <div className="dashboard">
+      <header className="semester-banner">
+        <div className="orbital-art" aria-hidden="true" />
+        <div>
+          <div className="banner-date"><Calendar size={15} />{new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}</div>
+          <h1>{greeting}, {user?.name || 'Student'}.</h1>
+          <p>{[user?.university, user?.department].filter(Boolean).join(' · ')}</p>
+        </div>
+        <Link to="/focus" className="focus-link"><Zap size={14} />Open focus workspace</Link>
+      </header>
+      <section aria-labelledby="overview-title">
+        <div className="overview-heading"><h2 id="overview-title">Semester overview</h2>{user?.semester && <span>{user.semester}</span>}</div>
+        <div className="overview-grid">
+          <StatCard title="Classes today" value={todayClasses.length} subtext={todayName + ' routine'} icon={Calendar} actionLabel="View class routine" onClick={() => window.location.hash = '/routine'} />
+          <StatCard title="Attendance" value={overallAttendance.totalClasses ? overallAttendance.overallPercentage + '%' : '—'} subtext={overallAttendance.attendedClasses + ' of ' + overallAttendance.totalClasses + ' classes attended'} icon={CheckSquare} color="emerald" actionLabel="View attendance" onClick={() => window.location.hash = '/attendance'} />
+          <StatCard title="Assessments" value={upcomingAssessments.length} subtext="Upcoming assessments" icon={FileCheck2} color="amber" actionLabel="View assessments" onClick={() => window.location.hash = '/assessments'} />
+          <StatCard title="Cumulative GPA" value={trendData.length ? cgpa.toFixed(2) : '—'} subtext={totalCredits + ' completed credits'} icon={GraduationCap} color="cyan" actionLabel="View academic results" onClick={() => window.location.hash = '/cgpa'} />
+        </div>
+      </section>
+      <div className="dashboard-panels">
+        <AcademicTrend records={trendData} />
+        <DailySchedule classes={todayClasses} weekday={todayName} />
+      </div>
+      {/* TASK OVERVIEW & DAILY CHECKLIST */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2 p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+          <div className="flex items-center justify-between">
+            <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center space-x-2">
+              <CheckSquare className="w-5 h-5 text-brand-500" />
+              <span>Task checklist</span>
+            </h3>
+            <span className="text-xs font-semibold text-slate-400">
+              {tasks.filter(t => t.completed).length} / {tasks.length} Completed
+            </span>
           </div>
 
-          {/* Productivity Pill & Quote Rotator */}
-          <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/20 max-w-md">
-            <div className="flex items-center justify-between text-xs text-brand-200 mb-1">
-              <span className="font-semibold uppercase tracking-wider">Daily Inspiration</span>
+          {/* Quick Add Task Input */}
+          <form onSubmit={handleAddTaskSubmit} className="flex space-x-2">
+            <input
+              type="text"
+              aria-label="New task title"
+              placeholder="Add a task…"
+              value={newTaskTitle}
+              onChange={(e) => setNewTaskTitle(e.target.value)}
+              className="flex-1 px-4 py-2 text-xs sm:text-sm bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-brand-500 rounded-xl outline-none"
+            />
+            <button
+              type="submit"
+              className="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs rounded-xl shadow-md"
+            >
+              Add Task
+            </button>
+          </form>
+
+          {/* Tasks List */}
+          <div className="space-y-2 pt-2">
+            {tasks.map((task) => (
               <button
-                onClick={() => setQuoteIndex(prev => prev + 1)}
-                className="hover:text-white transition-colors"
-                title="Refresh Quote"
+                type="button"
+                aria-pressed={task.completed}
+                key={task.id}
+                onClick={() => toggleTask(task.id)}
+                className={`w-full text-left gap-2 p-3.5 rounded-2xl border transition-all flex items-center justify-between cursor-pointer ${
+                  task.completed
+                    ? 'bg-slate-50 dark:bg-slate-800/40 border-slate-200/40 dark:border-slate-800 text-slate-400 line-through'
+                    : 'bg-slate-50/80 dark:bg-slate-800/80 border-slate-200/80 dark:border-slate-700/80 text-slate-900 dark:text-white hover:border-brand-500'
+                }`}
               >
-                <RefreshCw className="w-3.5 h-3.5" />
+                <div className="flex items-center space-x-3">
+                  <div className={`w-5 h-5 rounded-lg border flex items-center justify-center transition-colors ${
+                    task.completed ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 dark:border-slate-600'
+                  }`}>
+                    {task.completed && <CheckCircle2 className="w-3.5 h-3.5" />}
+                  </div>
+                  <span className="text-xs font-semibold">{task.title}</span>
+                </div>
+                <Badge variant={task.category === 'academic' ? 'indigo' : 'emerald'} size="sm">
+                  {task.category}
+                </Badge>
               </button>
+            ))}
+          </div>
+        </div>
+
+        {/* FOCUS & STUDY WORKSPACE LAUNCHER */}
+        <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center space-x-2">
+                <Zap className="w-5 h-5 text-amber-500" />
+                <span>Focus Workspaces</span>
+              </h3>
+
             </div>
-            <p className="text-xs font-medium italic text-slate-100">
-              "{currentQuote.quote}"
-            </p>
-            <p className="text-[10px] text-brand-300 font-bold mt-1 text-right">
-              — {currentQuote.author}
-            </p>
+
+            <div className="mt-4 space-y-2.5">
+              <a
+                href="#/focus"
+                className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-rose-500/10 hover:border-rose-500/30 border border-slate-200/60 dark:border-slate-700/60 transition-all flex items-center justify-between group"
+              >
+                <div className="flex items-center space-x-2.5">
+                  <div className="w-8 h-8 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center font-bold">
+                    <Play size={15} aria-hidden="true" />
+                  </div>
+                  <div>
+                    <h4 className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-rose-500 transition-colors">
+                      YouTube Study Player
+                    </h4>
+                    <p className="text-[10px] text-slate-400">Zero recommendations & comments</p>
+                  </div>
+                </div>
+                <span className="text-xs font-bold text-rose-700 dark:text-rose-300 group-hover:translate-x-0.5 transition-transform">→</span>
+              </a>
+
+              <a
+                href="#/math-tools"
+                className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-violet-500/10 hover:border-violet-500/30 border border-slate-200/60 dark:border-slate-700/60 transition-all flex items-center justify-between group"
+              >
+                <div className="flex items-center space-x-2.5">
+                  <div className="w-8 h-8 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center">
+                    <Calculator className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h4 className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-violet-500 transition-colors">
+                      Desmos Math Tools
+                    </h4>
+                    <p className="text-[10px] text-slate-400">Graphing, Scientific & 3D Calculators</p>
+                  </div>
+                </div>
+                <span className="text-xs font-bold text-violet-700 dark:text-violet-300 group-hover:translate-x-0.5 transition-transform">→</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="flex space-x-2">
+            <button
+              onClick={() => window.location.hash = '/math-tools'}
+              className="flex-1 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center justify-center space-x-1.5"
+            >
+              <Calculator className="w-3.5 h-3.5" />
+              <span>Math Tools</span>
+            </button>
+            <button
+              onClick={() => window.location.hash = '/focus'}
+              className="flex-1 py-2.5 bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center justify-center space-x-1.5"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+              <span>Focus Mode</span>
+            </button>
           </div>
         </div>
       </div>
 
-      {/* QUICK SECTION METRIC CARDS */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-        <StatCard
-          title="Today's Schedule"
-          value={`${todayClasses.length} Classes`}
-          subtext={todayClasses.length > 0 ? `Next: ${todayClasses[0].courseId} (${todayClasses[0].startTime})` : 'No classes today!'}
-          icon={Calendar}
-          color="indigo"
-          actionLabel="View Routine"
-          onClick={() => window.location.hash = '/routine'}
-        />
+      <div className="dashboard-aux">
         {/* SECTION 10: ATTENDANCE DASHBOARD WIDGET */}
-        <div className="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between h-[420px] gap-3">
+        <div className="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between min-h-[235px] gap-3">
           <div className="flex items-center justify-between gap-3 shrink-0">
             <div>
               <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-slate-400">Attendance</p>
               <div className="flex items-baseline space-x-2 mt-1">
                 <span className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
-                  {overallAttendance.overallPercentage}%
+                  {overallAttendance.totalClasses ? overallAttendance.overallPercentage + '%' : '—'}
                 </span>
                 <span className="text-xs font-semibold text-slate-400">Overall</span>
               </div>
@@ -375,8 +451,9 @@ export const DashboardPage = () => {
               </span>
             </div>
             <ProgressBar
-              value={overallAttendance.overallPercentage}
-              color={overallAttendance.overallPercentage >= 85 ? '#10B981' : overallAttendance.overallPercentage >= 75 ? '#F59E0B' : '#EF4444'}
+              progress={overallAttendance.totalClasses ? overallAttendance.overallPercentage : 0}
+              showLabel={false}
+              color={overallAttendance.overallPercentage >= 85 ? 'emerald' : overallAttendance.overallPercentage >= 75 ? 'amber' : 'rose'}
               height="h-2"
             />
           </div>
@@ -407,7 +484,7 @@ export const DashboardPage = () => {
             ) : (
               <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-700 dark:text-emerald-300 flex items-center space-x-2">
                 <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-500" />
-                <span className="font-semibold">All courses are currently within safe missed limits!</span>
+                <span className="font-semibold">{courses.length ? 'All courses are within their attendance limits.' : 'Add a course to start tracking attendance.'}</span>
               </div>
             )}
           </div>
@@ -421,7 +498,7 @@ export const DashboardPage = () => {
             <ExternalLink className="w-3.5 h-3.5" />
           </button>
         </div>
-        <div className="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between h-[420px] gap-3">
+        <div className="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between min-h-[235px] gap-3">
           <div className="flex items-center justify-between gap-3 shrink-0">
             <div>
               <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-slate-400">Notes</p>
@@ -466,7 +543,7 @@ export const DashboardPage = () => {
           </button>
         </div>
 
-        <div className="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between h-[420px] gap-3">
+        <div className="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between min-h-[235px] gap-3">
           <div className="flex items-center justify-between gap-3 shrink-0">
             <div>
               <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-slate-400">Medication</p>
@@ -517,7 +594,7 @@ export const DashboardPage = () => {
       {/* ALERT WIDGETS SECTION */}
       {activeAlerts.length > 0 && (
         <div className="space-y-3">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center space-x-2">
               <AlertTriangle className="w-5 h-5 text-amber-500" />
               <span>Priority Alerts & Reminders ({activeAlerts.length})</span>
@@ -582,10 +659,10 @@ export const DashboardPage = () => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h3 className="text-base font-bold text-slate-900 dark:text-white">
-              Personal Web & App Shortcuts
+              Personal shortcuts
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Instant one-click launcher for ChatGPT, Claude, Drive, GitHub, and university portals
+              Your saved study tools and university links.
             </p>
           </div>
 
@@ -600,7 +677,7 @@ export const DashboardPage = () => {
 
         {/* Category Filters & Search */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
-          <div className="flex items-center space-x-2 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0">
+          <div className="flex min-w-0 items-center space-x-2 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0">
             {categories.map((cat) => (
               <button
                 key={cat}
@@ -620,7 +697,8 @@ export const DashboardPage = () => {
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
             <input
               type="text"
-              placeholder="Search shortcuts..."
+              aria-label="Search shortcuts"
+              placeholder="Search shortcuts…"
               value={shortcutSearch}
               onChange={(e) => setShortcutSearch(e.target.value)}
               className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-brand-500 rounded-xl outline-none"
@@ -642,8 +720,9 @@ export const DashboardPage = () => {
                   e.stopPropagation();
                   togglePinShortcut(sc.id);
                 }}
+                aria-label={(sc.pinned ? 'Unpin ' : 'Pin ') + sc.name}
                 className={`absolute top-2 right-2 p-1 rounded-lg transition-colors ${
-                  sc.pinned ? 'text-amber-500' : 'text-slate-300 opacity-0 group-hover:opacity-100'
+                  sc.pinned ? 'text-amber-500' : 'text-slate-300 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100'
                 }`}
               >
                 <Pin className="w-3.5 h-3.5 fill-current" />
@@ -671,8 +750,9 @@ export const DashboardPage = () => {
 
               {/* Delete Hover Action */}
               <button
+                aria-label={'Delete ' + sc.name}
                 onClick={() => deleteShortcut(sc.id)}
-                className="absolute bottom-1 right-2 p-1 text-slate-400 hover:text-rose-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                className="absolute bottom-1 right-2 p-1 text-slate-400 hover:text-rose-500 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 transition-opacity"
               >
                 <Trash2 className="w-3 h-3" />
               </button>
@@ -681,133 +761,11 @@ export const DashboardPage = () => {
         </div>
       </div>
 
-      {/* TASK OVERVIEW & DAILY CHECKLIST */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
-          <div className="flex items-center justify-between">
-            <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center space-x-2">
-              <CheckSquare className="w-5 h-5 text-brand-500" />
-              <span>Today's Task Overview</span>
-            </h3>
-            <span className="text-xs font-semibold text-slate-400">
-              {tasks.filter(t => t.completed).length} / {tasks.length} Completed
-            </span>
-          </div>
-
-          {/* Quick Add Task Input */}
-          <form onSubmit={handleAddTaskSubmit} className="flex space-x-2">
-            <input
-              type="text"
-              placeholder="Add a new academic or personal task..."
-              value={newTaskTitle}
-              onChange={(e) => setNewTaskTitle(e.target.value)}
-              className="flex-1 px-4 py-2 text-xs sm:text-sm bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-brand-500 rounded-xl outline-none"
-            />
-            <button
-              type="submit"
-              className="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs rounded-xl shadow-md"
-            >
-              Add Task
-            </button>
-          </form>
-
-          {/* Tasks List */}
-          <div className="space-y-2 pt-2">
-            {tasks.map((task) => (
-              <div
-                key={task.id}
-                onClick={() => toggleTask(task.id)}
-                className={`p-3.5 rounded-2xl border transition-all flex items-center justify-between cursor-pointer ${
-                  task.completed
-                    ? 'bg-slate-50 dark:bg-slate-800/40 border-slate-200/40 dark:border-slate-800 text-slate-400 line-through'
-                    : 'bg-slate-50/80 dark:bg-slate-800/80 border-slate-200/80 dark:border-slate-700/80 text-slate-900 dark:text-white hover:border-brand-500'
-                }`}
-              >
-                <div className="flex items-center space-x-3">
-                  <div className={`w-5 h-5 rounded-lg border flex items-center justify-center transition-colors ${
-                    task.completed ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 dark:border-slate-600'
-                  }`}>
-                    {task.completed && <CheckCircle2 className="w-3.5 h-3.5" />}
-                  </div>
-                  <span className="text-xs font-semibold">{task.title}</span>
-                </div>
-                <Badge variant={task.category === 'academic' ? 'indigo' : 'emerald'} size="sm">
-                  {task.category}
-                </Badge>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* FOCUS & STUDY WORKSPACE LAUNCHER */}
-        <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-4">
-          <div>
-            <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center space-x-2">
-                <Zap className="w-5 h-5 text-amber-500" />
-                <span>Focus Workspaces</span>
-              </h3>
-              <Badge variant="emerald">Distraction-Free</Badge>
-            </div>
-            
-            <div className="mt-4 space-y-2.5">
-              <a
-                href="#/focus"
-                className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-rose-500/10 hover:border-rose-500/30 border border-slate-200/60 dark:border-slate-700/60 transition-all flex items-center justify-between group"
-              >
-                <div className="flex items-center space-x-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center font-bold">
-                    ▶
-                  </div>
-                  <div>
-                    <h4 className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-rose-500 transition-colors">
-                      YouTube Study Player
-                    </h4>
-                    <p className="text-[10px] text-slate-400">Zero recommendations & comments</p>
-                  </div>
-                </div>
-                <span className="text-xs font-bold text-rose-500 group-hover:translate-x-0.5 transition-transform">→</span>
-              </a>
-
-              <a
-                href="#/math-tools"
-                className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-violet-500/10 hover:border-violet-500/30 border border-slate-200/60 dark:border-slate-700/60 transition-all flex items-center justify-between group"
-              >
-                <div className="flex items-center space-x-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center">
-                    <Calculator className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h4 className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-violet-500 transition-colors">
-                      Desmos Math Tools
-                    </h4>
-                    <p className="text-[10px] text-slate-400">Graphing, Scientific & 3D Calculators</p>
-                  </div>
-                </div>
-                <span className="text-xs font-bold text-violet-500 group-hover:translate-x-0.5 transition-transform">→</span>
-              </a>
-            </div>
-          </div>
-
-          <div className="flex space-x-2">
-            <button
-              onClick={() => window.location.hash = '/math-tools'}
-              className="flex-1 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center justify-center space-x-1.5"
-            >
-              <Calculator className="w-3.5 h-3.5" />
-              <span>Math Tools</span>
-            </button>
-            <button
-              onClick={() => window.location.hash = '/focus'}
-              className="flex-1 py-2.5 bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center justify-center space-x-1.5"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-              <span>Focus Mode</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
+      <aside className="surface-card quote-note" aria-label="Daily inspiration">
+        <Sparkles size={18} className="shrink-0" />
+        <p className="flex-1">“{currentQuote.quote}” <cite>— {currentQuote.author}</cite></p>
+        <button type="button" className="icon-control" aria-label="Refresh quote" onClick={() => setQuoteIndex(prev => prev + 1)}><RefreshCw size={15} /></button>
+      </aside>
       {/* Add Shortcut Modal */}
       <Modal isOpen={isAddShortcutOpen} onClose={() => setIsAddShortcutOpen(false)} title="Add Personal Shortcut">
         <form onSubmit={handleAddShortcutSubmit} className="space-y-4">

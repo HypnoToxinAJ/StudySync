@@ -1,20 +1,21 @@
-import React, { useState } from 'react';
-import { Outlet } from 'react-router-dom';
+import React, { Suspense, useEffect, useState } from 'react';
+import { Outlet, useLocation } from 'react-router-dom';
 import { Sidebar } from './Sidebar';
 import { TopNavbar } from './TopNavbar';
 import { MobileNav } from './MobileNav';
-import { Breadcrumbs } from './Breadcrumbs';
 import { QuickAddModal } from './QuickAddModal';
 import { HiddenSectionBanner } from '../common/HiddenSectionBanner';
 
 export const AppShell = () => {
+  const { pathname } = useLocation();
+  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const [isQuickAddOpen, setIsQuickAddOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased transition-colors duration-200">
-      {/* Desktop Left Sidebar */}
+    <div className="workspace flex min-h-screen">
+      <a className="skip-link" href="#workspace-main" onClick={event => { event.preventDefault(); document.getElementById('workspace-main')?.focus(); }}>Skip to content</a>
       <Sidebar
         isCollapsed={isSidebarCollapsed}
         onToggle={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
@@ -29,10 +30,11 @@ export const AppShell = () => {
         />
 
         {/* Page Content Container */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
-          <Breadcrumbs />
+        <main id="workspace-main" tabIndex={-1} className="workspace-main flex-1 w-full mx-auto">
           <HiddenSectionBanner />
-          <Outlet />
+          <Suspense fallback={<p role="status" className="support-text">Loading workspace…</p>}>
+            <Outlet />
+          </Suspense>
         </main>
       </div>
 

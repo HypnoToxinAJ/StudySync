@@ -116,7 +116,7 @@ export const NextClassCard = ({ routines = [], isLoading = false }) => {
   const cls = nextClassInfo?.class;
 
   return (
-    <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 text-white p-4 sm:p-5 shadow-sm border border-slate-700/50">
+    <div className="relative overflow-hidden rounded-3xl bg-[#393242] text-white p-4 sm:p-5 shadow-sm border border-slate-700/50">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="space-y-1.5 min-w-0">
           <div className="flex items-center gap-2">
@@ -125,7 +125,7 @@ export const NextClassCard = ({ routines = [], isLoading = false }) => {
             </span>
             {nextClassInfo?.status === 'in-progress' && (
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
                 In Progress
               </span>
             )}
@@ -165,8 +165,8 @@ export const NextClassCard = ({ routines = [], isLoading = false }) => {
                   </div>
                 )}
                 {(cls.teacherName || cls.faculty) && (
-                  <div className="flex items-center gap-1.5 text-slate-400 text-[11px]">
-                    <GraduationCap className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                  <div className="flex items-center gap-1.5 text-slate-300 text-[11px]">
+                    <GraduationCap className="w-3.5 h-3.5 text-slate-300 shrink-0" />
                     <span className="truncate">{cls.teacherName || cls.faculty}</span>
                   </div>
                 )}
@@ -177,7 +177,7 @@ export const NextClassCard = ({ routines = [], isLoading = false }) => {
               <h3 className="text-sm sm:text-base font-bold text-slate-200">
                 No more classes today
               </h3>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-slate-300 mt-0.5">
                 {nextClassInfo?.message || 'You have completed all scheduled classes for today.'}
               </p>
             </div>

@@ -1,3 +1,4 @@
+import { PageHeading } from '../components/common/PageHeading';
 import React, { useState, useMemo, useEffect } from 'react';
 import { Plus, Calendar, AlertTriangle, RefreshCw, RotateCcw } from 'lucide-react';
 import { useData } from '../context/DataContext';
@@ -328,13 +329,7 @@ export const RoutinePage = () => {
       {/* 2. PAGE HEADER */}
       <header className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center space-x-2">
-            <Calendar className="w-6 h-6 text-brand-500" />
-            <span>Class Routine</span>
-          </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            Your weekly academic schedule at a glance
-          </p>
+          <PageHeading title="Class routine" description="Plan your week and sync your timetable with Google Calendar." />
         </div>
 
         {/* Action Controls: Google Calendar, Import, Add Class */}

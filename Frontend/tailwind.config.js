@@ -2,8 +2,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const softShadow = '0 2px 8px -4px rgb(27 24 42 / .12), 0 1px 2px rgb(27 24 42 / .04)';
 
-/** @type {import('tailwindcss').Config} */
 export default {
   content: [
     path.join(__dirname, './index.html'),
@@ -14,39 +14,26 @@ export default {
     extend: {
       colors: {
         brand: {
-          50: '#EEF2FF',
-          100: '#E0E7FF',
-          200: '#C7D2FE',
-          300: '#A5B4FC',
-          400: '#818CF8',
-          500: '#6366F1',
-          600: '#4F46E5',
-          700: '#4338CA',
-          800: '#3730A3',
-          900: '#312E81',
-          950: '#1E1B4B',
+          50: '#f5f3ff', 100: '#ece8ff', 200: '#dbd3ff', 300: '#c3b6ff',
+          400: '#b3a0ff', 500: '#8065d9', 600: '#6549b9', 700: '#543a9f',
+          800: '#44317f', 900: '#372960', 950: '#241d3f',
         },
-        cyanBrand: {
-          50: '#ECFEFF',
-          100: '#CFFAFE',
-          500: '#06B6D4',
-          600: '#0891B2',
-          700: '#0E7490',
+        slate: {
+          50: '#f7f7f9', 100: '#efeff3', 200: '#dedee6', 300: '#c8c7d2',
+          400: '#a6a5b5', 500: '#6b6a79', 600: '#54545f', 700: '#42414d',
+          800: '#303039', 900: '#222229', 950: '#18181e',
         },
-        darkBg: '#0F172A',
-        darkCard: '#1E293B',
-        darkCardHover: '#334155',
-        darkBorder: '#334155',
+        cyanBrand: { 50: '#ecfdfb', 100: '#ccf2ed', 500: '#368e87', 600: '#27776f', 700: '#20645e' },
+        darkBg: '#18181e', darkCard: '#222229', darkCardHover: '#303039', darkBorder: '#393941',
       },
-      fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
-      },
+      fontFamily: { sans: ['"Segoe UI Variable Text"', '"Segoe UI"', 'Inter', 'system-ui', 'sans-serif'] },
       boxShadow: {
-        'glow-indigo': '0 0 20px -3px rgba(99, 102, 241, 0.4)',
-        'glow-cyan': '0 0 20px -3px rgba(6, 182, 212, 0.4)',
-        'glow-emerald': '0 0 20px -3px rgba(16, 185, 129, 0.4)',
+        sm: softShadow, md: softShadow, lg: softShadow, xl: softShadow,
+        '2xl': '0 10px 32px -14px rgb(20 18 33 / .25)',
+        'glow-indigo': softShadow, 'glow-emerald': softShadow, 'glow-cyan': softShadow,
       },
+      transitionDuration: { DEFAULT: '200ms', 300: '200ms', 500: '200ms', 700: '200ms' },
     },
   },
   plugins: [],
-}
+};

@@ -1,3 +1,4 @@
+import { useReducedMotion } from 'framer-motion';
 import React, { useState, useMemo } from 'react';
 import {
   LineChart,
@@ -32,6 +33,7 @@ import {
 import { CUET_GRADE_POINTS, CUET_GRADE_RANKS, verifyPortalDifference } from '../utils/cgpaCalculations';
 
 export const CgpaAnalytics = ({ semesters = [], overall = {}, failedCourses = [] }) => {
+  const reducedMotion = useReducedMotion();
   const [chartType, setChartType] = useState('line'); // 'line' | 'bar'
   const [whatIfCourse, setWhatIfCourse] = useState('');
   const [whatIfGrade, setWhatIfGrade] = useState('');
@@ -75,8 +77,8 @@ export const CgpaAnalytics = ({ semesters = [], overall = {}, failedCourses = []
     })).filter(item => item.count > 0 || ['A+', 'A', 'A-', 'B+', 'B', 'F'].includes(item.grade));
 
     const pieData = [
-      { name: 'Theory Credits', value: Number(totalTheoryCredits.toFixed(1)), color: '#4F46E5' },
-      { name: 'Lab / Sessional Credits', value: Number(totalLabCredits.toFixed(1)), color: '#06B6D4' }
+      { name: 'Theory Credits', value: Number(totalTheoryCredits.toFixed(1)), color: 'var(--accent)' },
+      { name: 'Lab / Sessional Credits', value: Number(totalLabCredits.toFixed(1)), color: 'var(--mint)' }
     ];
 
     return { barData, pieData, totalTheoryCredits, totalLabCredits };
@@ -327,16 +329,16 @@ export const CgpaAnalytics = ({ semesters = [], overall = {}, failedCourses = []
           <div className="h-64 w-full pt-2">
             <ResponsiveContainer width="100%" height="100%">
               {chartType === 'line' ? (
-                <LineChart data={trendData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                <LineChart accessibilityLayer data={trendData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" opacity={0.15} />
-                  <XAxis dataKey="name" stroke="#94A3B8" fontSize={11} />
-                  <YAxis domain={[2.0, 4.0]} stroke="#94A3B8" fontSize={11} />
+                  <XAxis dataKey="name" stroke="var(--muted)" fontSize={11} />
+                  <YAxis domain={[2.0, 4.0]} stroke="var(--muted)" fontSize={11} />
                   <RechartsTooltip
                     contentStyle={{
-                      backgroundColor: '#1E293B',
-                      border: 'none',
+                      backgroundColor: 'var(--surface)',
+                      border: '1px solid var(--line)',
                       borderRadius: '12px',
-                      color: '#FFFFFF',
+                      color: 'var(--ink)',
                       fontSize: '12px'
                     }}
                     formatter={(value) => [`GPA: ${Number(value).toFixed(2)}`, 'Term Result']}
@@ -345,31 +347,31 @@ export const CgpaAnalytics = ({ semesters = [], overall = {}, failedCourses = []
                       return label;
                     }}
                   />
-                  <Line
+                  <Line isAnimationActive={!reducedMotion} animationDuration={200}
                     type="monotone"
                     dataKey="gpa"
-                    stroke="#4F46E5"
+                    stroke="var(--accent)"
                     strokeWidth={3.5}
-                    dot={{ r: 5, fill: '#4F46E5', strokeWidth: 2, stroke: '#FFFFFF' }}
+                    dot={{ r: 5, fill: 'var(--accent)', strokeWidth: 2, stroke: '#FFFFFF' }}
                     activeDot={{ r: 7 }}
                   />
                 </LineChart>
               ) : (
-                <BarChart data={trendData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                <BarChart accessibilityLayer data={trendData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" opacity={0.15} />
-                  <XAxis dataKey="name" stroke="#94A3B8" fontSize={11} />
-                  <YAxis domain={[0, 4.0]} stroke="#94A3B8" fontSize={11} />
+                  <XAxis dataKey="name" stroke="var(--muted)" fontSize={11} />
+                  <YAxis domain={[0, 4.0]} stroke="var(--muted)" fontSize={11} />
                   <RechartsTooltip
                     contentStyle={{
-                      backgroundColor: '#1E293B',
-                      border: 'none',
+                      backgroundColor: 'var(--surface)',
+                      border: '1px solid var(--line)',
                       borderRadius: '12px',
-                      color: '#FFFFFF',
+                      color: 'var(--ink)',
                       fontSize: '12px'
                     }}
                     formatter={(value) => [`GPA: ${Number(value).toFixed(2)}`, 'Term Result']}
                   />
-                  <Bar dataKey="gpa" fill="#4F46E5" radius={[8, 8, 0, 0]} />
+                  <Bar isAnimationActive={!reducedMotion} animationDuration={200} dataKey="gpa" fill="var(--accent)" radius={[8, 8, 0, 0]} />
                 </BarChart>
               )}
             </ResponsiveContainer>
@@ -390,21 +392,21 @@ export const CgpaAnalytics = ({ semesters = [], overall = {}, failedCourses = []
 
           <div className="h-64 w-full pt-2">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={gradeDistribution.barData} margin={{ top: 10, right: 10, left: -25, bottom: 0 }}>
+              <BarChart accessibilityLayer data={gradeDistribution.barData} margin={{ top: 10, right: 10, left: -25, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" opacity={0.15} />
-                <XAxis dataKey="grade" stroke="#94A3B8" fontSize={11} />
-                <YAxis allowDecimals={false} stroke="#94A3B8" fontSize={11} />
+                <XAxis dataKey="grade" stroke="var(--muted)" fontSize={11} />
+                <YAxis allowDecimals={false} stroke="var(--muted)" fontSize={11} />
                 <RechartsTooltip
                   contentStyle={{
-                    backgroundColor: '#1E293B',
-                    border: 'none',
+                    backgroundColor: 'var(--surface)',
+                    border: '1px solid var(--line)',
                     borderRadius: '12px',
-                    color: '#FFFFFF',
+                    color: 'var(--ink)',
                     fontSize: '12px'
                   }}
                   formatter={(value) => [`${value} Courses`, 'Frequency']}
                 />
-                <Bar dataKey="count" fill="#06B6D4" radius={[6, 6, 0, 0]} />
+                <Bar isAnimationActive={!reducedMotion} animationDuration={200} dataKey="count" fill="var(--mint)" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

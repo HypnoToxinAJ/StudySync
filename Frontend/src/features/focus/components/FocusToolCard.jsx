@@ -13,20 +13,11 @@ export const FocusToolCard = ({
   buttonText = 'Open Workspace'
 }) => {
   return (
-    <div
+    <button type="button"
       onClick={onSelect}
-      className="group relative overflow-hidden rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800/90 p-7 sm:p-8 shadow-lg hover:shadow-2xl hover:border-brand-500/50 dark:hover:border-brand-500/50 transition-all duration-300 cursor-pointer flex flex-col justify-between"
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          onSelect();
-        }
-      }}
+      className="group text-left relative overflow-hidden rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800/90 p-7 sm:p-8 shadow-lg hover:shadow-2xl hover:border-brand-500/50 dark:hover:border-brand-500/50 transition-all duration-300 cursor-pointer flex flex-col justify-between"
+      aria-label={buttonText}
     >
-      {/* Subtle background ambient glow */}
-      <div className="absolute top-0 right-0 -mt-10 -mr-10 w-44 h-44 bg-brand-500/5 dark:bg-brand-500/10 rounded-full blur-2xl group-hover:scale-125 transition-transform duration-500 pointer-events-none" />
 
       <div className="relative z-10 space-y-5">
         {/* Top Header Row */}
@@ -63,19 +54,15 @@ export const FocusToolCard = ({
 
       {/* Action Footer */}
       <div className="relative z-10 pt-6 mt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
-        <span className="text-xs font-bold text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300 transition-colors">
-          Distraction-Free
-        </span>
 
-        <button
-          type="button"
-          tabIndex={-1}
+
+        <span
           className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-brand-600 dark:bg-slate-800 dark:hover:bg-brand-600 text-white text-xs font-extrabold shadow-md group-hover:shadow-lg transition-all duration-200"
         >
           <span>{buttonText}</span>
           <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-        </button>
+        </span>
       </div>
-    </div>
+    </button>
   );
 };

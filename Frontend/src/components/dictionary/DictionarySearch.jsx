@@ -1,5 +1,6 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { BookOpen, Search, X, Loader2 } from 'lucide-react';
+import { Modal } from '../common/Modal';
 import { useDictionary } from '../../hooks/useDictionary';
 import { DictionaryPopover } from './DictionaryPopover';
 
@@ -29,7 +30,7 @@ export const DictionarySearch = () => {
     const handleGlobalKeyDown = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.shiftKey && e.key.toLowerCase() === 'd') {
         e.preventDefault();
-        if (inputRef.current) {
+        if (inputRef.current?.getClientRects().length) {
           inputRef.current.focus();
         } else {
           setIsMobileModalOpen(true);
@@ -46,6 +47,11 @@ export const DictionarySearch = () => {
     if (query.trim()) {
       searchWord(query);
     }
+  };
+
+  const closeMobileDictionary = () => {
+    setIsMobileModalOpen(false);
+    setIsOpen(false);
   };
 
   const handleInputFocus = () => {
@@ -116,7 +122,7 @@ export const DictionarySearch = () => {
 
         {/* Desktop Popover */}
         <DictionaryPopover
-          isOpen={isOpen}
+          isOpen={isOpen && !isMobileModalOpen}
           onClose={() => setIsOpen(false)}
           status={status}
           errorType={errorType}
@@ -149,75 +155,55 @@ export const DictionarySearch = () => {
         </button>
 
         {/* Mobile Responsive Modal */}
-        {isMobileModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/60 backdrop-blur-xs animate-in fade-in">
-            <div className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 max-h-[90vh] flex flex-col overflow-hidden">
-              {/* Modal Header with Search Input */}
-              <div className="p-4 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200/80 dark:border-slate-800 space-y-3 shrink-0">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center space-x-2">
-                    <BookOpen className="w-5 h-5 text-brand-500" />
-                    <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
-                      English Dictionary
-                    </h3>
-                  </div>
-                  <button
-                    onClick={() => setIsMobileModalOpen(false)}
-                    aria-label="Close modal"
-                    className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700"
-                  >
-                    <X className="w-5 h-5" />
-                  </button>
-                </div>
+        <Modal isOpen={isMobileModalOpen} onClose={closeMobileDictionary} title="English dictionary" maxWidth="max-w-lg">
+          <form onSubmit={handleSubmit} className="relative flex items-center">
+            <BookOpen className="absolute left-3 w-4 h-4 text-brand-500 pointer-events-none" />
+            <input
+              ref={mobileInputRef}
+              aria-label="Search English dictionary"
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search a word..."
+              className="w-full pl-9 pr-16 py-2 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:border-brand-500 rounded-xl outline-none text-slate-900 dark:text-white placeholder-slate-400 font-medium"
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={clearSearch}
+                aria-label="Clear search"
+                className="absolute right-9 p-1 text-slate-400 hover:text-slate-600"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+            <button
+              type="submit"
+              aria-label="Search dictionary"
+              className="absolute right-1.5 p-1.5 bg-brand-600 hover:bg-brand-700 text-white rounded-lg font-bold"
+            >
+              <Search className="w-3.5 h-3.5" />
+            </button>
+          </form>
 
-                <form onSubmit={handleSubmit} className="relative flex items-center">
-                  <BookOpen className="absolute left-3 w-4 h-4 text-brand-500 pointer-events-none" />
-                  <input
-                    ref={mobileInputRef}
-                    type="text"
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                    placeholder="Search a word..."
-                    className="w-full pl-9 pr-16 py-2 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:border-brand-500 rounded-xl outline-none text-slate-900 dark:text-white placeholder-slate-400 font-medium"
-                  />
-                  {query && (
-                    <button
-                      type="button"
-                      onClick={clearSearch}
-                      className="absolute right-9 p-1 text-slate-400 hover:text-slate-600"
-                    >
-                      <X className="w-4 h-4" />
-                    </button>
-                  )}
-                  <button
-                    type="submit"
-                    className="absolute right-1.5 p-1.5 bg-brand-600 hover:bg-brand-700 text-white rounded-lg font-bold"
-                  >
-                    <Search className="w-3.5 h-3.5" />
-                  </button>
-                </form>
-              </div>
-
-              {/* Modal Body Results */}
-              <div className="overflow-y-auto flex-1">
-                <DictionaryPopover
-                  isOpen={true}
-                  onClose={() => setIsMobileModalOpen(false)}
-                  status={status}
-                  errorType={errorType}
-                  errorMessage={errorMessage}
-                  result={result}
-                  submittedWord={submittedWord}
-                  recentSearches={recentSearches}
-                  onSelectWord={handleWordSelectFromRecent}
-                  onClearHistory={clearRecentSearches}
-                  onRetry={handleRetry}
-                  isMobileModal={true}
-                />
-              </div>
-            </div>
+          {/* Modal Body Results */}
+          <div className="overflow-y-auto flex-1">
+            <DictionaryPopover
+              isOpen={true}
+              onClose={closeMobileDictionary}
+              status={status}
+              errorType={errorType}
+              errorMessage={errorMessage}
+              result={result}
+              submittedWord={submittedWord}
+              recentSearches={recentSearches}
+              onSelectWord={handleWordSelectFromRecent}
+              onClearHistory={clearRecentSearches}
+              onRetry={handleRetry}
+              isMobileModal={true}
+            />
           </div>
-        )}
+        </Modal>
       </div>
     </div>
   );

@@ -262,7 +262,7 @@ export const EditProfileCard = () => {
                   <Icon className="w-4 h-4 text-brand-500" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+                  <p className="text-[10px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">
                     {field.label}
                   </p>
                   <p className="text-sm font-semibold text-slate-900 dark:text-white truncate mt-0.5">
@@ -279,7 +279,7 @@ export const EditProfileCard = () => {
               <Calendar className="w-4 h-4 text-brand-500" />
             </div>
             <div className="min-w-0">
-              <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+              <p className="text-[10px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">
                 Weekly Class Days
               </p>
               <div className="flex flex-wrap gap-1.5 mt-1.5">
@@ -305,7 +305,7 @@ export const EditProfileCard = () => {
               <Target className="w-4 h-4 text-brand-500" />
             </div>
             <div className="min-w-0">
-              <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+              <p className="text-[10px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">
                 Academic Goals
               </p>
               <p className="text-sm text-slate-700 dark:text-slate-300 mt-0.5 whitespace-pre-wrap">

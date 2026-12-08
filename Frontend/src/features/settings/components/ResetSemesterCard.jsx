@@ -39,7 +39,7 @@ export const ResetSemesterCard = () => {
 
         <button
           onClick={() => setIsDialogOpen(true)}
-          className="self-start sm:self-auto px-5 py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 font-extrabold text-xs transition-all flex items-center space-x-2 shrink-0 border border-rose-500/20 shadow-sm"
+          className="self-start sm:self-auto px-5 py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-700 dark:text-rose-400 font-extrabold text-xs transition-all flex items-center space-x-2 shrink-0 border border-rose-500/20 shadow-sm"
         >
           <RotateCcw className="w-4 h-4" />
           <span>Reset Semester</span>

@@ -23,7 +23,7 @@ export const DictionaryPopover = ({
 
   // Click outside listener
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen || isMobileModal) return;
 
     const handleClickOutside = (event) => {
       if (popoverRef.current && !popoverRef.current.contains(event.target)) {
@@ -49,7 +49,7 @@ export const DictionaryPopover = ({
       document.removeEventListener('mousedown', handleClickOutside);
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen, onClose]);
+  }, [isOpen, isMobileModal, onClose]);
 
   if (!isOpen) return null;
 
@@ -90,41 +90,7 @@ export const DictionaryPopover = ({
     );
   };
 
-  // Mobile Modal Layout
-  if (isMobileModal) {
-    return (
-      <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/60 backdrop-blur-xs animate-in fade-in">
-        <div
-          ref={popoverRef}
-          role="dialog"
-          aria-modal="true"
-          aria-label="English Dictionary"
-          className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 max-h-[85vh] flex flex-col overflow-hidden"
-        >
-          {/* Mobile Modal Sticky Header */}
-          <div className="px-4 py-3 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between shrink-0">
-            <div className="flex items-center space-x-2">
-              <BookOpen className="w-4 h-4 text-brand-500" />
-              <span className="text-sm font-extrabold text-slate-900 dark:text-white">
-                English Dictionary
-              </span>
-            </div>
-            <button
-              onClick={onClose}
-              className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700"
-              aria-label="Close dictionary"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          </div>
-
-          <div className="overflow-y-auto flex-1">
-            {renderContent()}
-          </div>
-        </div>
-      </div>
-    );
-  }
+  if (isMobileModal) return <div aria-live="polite">{renderContent()}</div>;
 
   // Desktop Popover Layout (Anchored below topbar input)
   return (

@@ -1,16 +1,9 @@
 import React from 'react';
+import { DialogLayer } from '../common/DialogLayer';
+import { Brand } from '../common/Brand';
 import { NavLink } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  LayoutDashboard,
-  CalendarDays,
-  CheckSquare,
-  FileCheck2,
-  GraduationCap,
-  Banknote,
-  Wallet,
-  Zap,
-  Calculator,
   X,
   LogOut
 } from 'lucide-react';
@@ -29,7 +22,7 @@ export const MobileNav = ({ isOpen, onClose }) => {
       {/* Mobile Side Drawer */}
       <AnimatePresence>
         {isOpen && (
-          <div className="fixed inset-0 z-50 lg:hidden">
+          <DialogLayer label="Navigation" onClose={onClose}>
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -42,19 +35,13 @@ export const MobileNav = ({ isOpen, onClose }) => {
               initial={{ x: '-100%' }}
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
-              transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-              className="fixed top-0 bottom-0 left-0 w-72 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col z-50"
+              transition={{ duration: 0.2, ease: 'easeOut' }}
+              className="fixed top-0 bottom-0 left-0 w-72 max-w-full bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col z-50"
             >
               <div className="flex items-center justify-between h-16 px-5 border-b border-slate-100 dark:border-slate-800">
-                <div className="flex items-center space-x-3">
-                  <div className="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-extrabold text-lg">
-                    S
-                  </div>
-                  <h1 className="text-base font-extrabold text-slate-900 dark:text-white">
-                    Study<span className="text-brand-500">Sync</span>
-                  </h1>
-                </div>
+                <Brand />
                 <button
+                  aria-label="Close navigation"
                   onClick={onClose}
                   className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
                 >
@@ -62,7 +49,7 @@ export const MobileNav = ({ isOpen, onClose }) => {
                 </button>
               </div>
 
-              <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+              <nav aria-label="Workspace navigation" className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
                 {navItems.map((item) => {
                   const Icon = item.icon;
                   return (
@@ -72,7 +59,7 @@ export const MobileNav = ({ isOpen, onClose }) => {
                       onClick={onClose}
                       className={({ isActive }) =>
                         `flex items-center space-x-3 px-3.5 py-2.5 rounded-xl font-semibold text-sm transition-all ${isActive
-                          ? 'bg-brand-600 text-white shadow-md shadow-brand-600/30'
+                          ? 'bg-brand-50 text-brand-700 dark:bg-brand-400/15 dark:text-brand-300'
                           : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
                         }`
                       }
@@ -97,7 +84,7 @@ export const MobileNav = ({ isOpen, onClose }) => {
                 </button>
               </div>
             </motion.aside>
-          </div>
+          </DialogLayer>
         )}
       </AnimatePresence>
 
@@ -109,8 +96,9 @@ export const MobileNav = ({ isOpen, onClose }) => {
             <NavLink
               key={item.path}
               to={item.path}
+              aria-label={item.label}
               className={({ isActive }) =>
-                `flex flex-col items-center p-1.5 rounded-xl transition-all ${isActive ? 'text-brand-600 dark:text-brand-400' : 'text-slate-400 hover:text-slate-600'
+                `flex min-h-11 flex-col items-center justify-center p-1.5 rounded-xl transition-all ${isActive ? 'text-brand-600 dark:text-brand-400' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900'
                 }`
               }
             >

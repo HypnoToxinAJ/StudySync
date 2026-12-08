@@ -37,20 +37,11 @@ export const MathToolCard = ({
   const currentAccent = accentStyles[accentColor] || accentStyles.indigo;
 
   return (
-    <div
+    <button type="button"
       onClick={onSelect}
-      className={`group relative overflow-hidden rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800/90 p-6 sm:p-8 shadow-lg hover:shadow-2xl ${currentAccent.hoverBorder} transition-all duration-300 cursor-pointer flex flex-col justify-between`}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          onSelect();
-        }
-      }}
+      className={`group text-left relative overflow-hidden rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800/90 p-6 sm:p-8 shadow-lg hover:shadow-2xl ${currentAccent.hoverBorder} transition-all duration-300 cursor-pointer flex flex-col justify-between`}
+      aria-label={buttonText}
     >
-      {/* Ambient background glow */}
-      <div className="absolute top-0 right-0 -mt-10 -mr-10 w-44 h-44 bg-brand-500/5 dark:bg-brand-500/10 rounded-full blur-2xl group-hover:scale-125 transition-transform duration-500 pointer-events-none" />
 
       <div className="relative z-10 space-y-4">
         {/* Top Icon & Badge Row */}
@@ -79,19 +70,15 @@ export const MathToolCard = ({
 
       {/* Action Footer */}
       <div className="relative z-10 pt-6 mt-6 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
-        <span className="text-xs font-bold text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300 transition-colors">
-          Desmos v1.12
-        </span>
 
-        <button
-          type="button"
-          tabIndex={-1}
+
+        <span
           className={`inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-slate-900 ${currentAccent.buttonBg} dark:bg-slate-800 text-white text-xs font-extrabold shadow-md group-hover:shadow-lg transition-all duration-200`}
         >
           <span>{buttonText}</span>
           <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-        </button>
+        </span>
       </div>
-    </div>
+    </button>
   );
 };

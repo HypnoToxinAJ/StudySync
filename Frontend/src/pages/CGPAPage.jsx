@@ -1,3 +1,4 @@
+import { PageHeading } from '../components/common/PageHeading';
 import React, { useState } from 'react';
 import { GraduationCap } from 'lucide-react';
 import { useCuetResults } from '../features/cgpa/hooks/useCuetResults';
@@ -33,15 +34,7 @@ export const CGPAPage = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight flex items-center space-x-2.5">
-            <div className="p-2 rounded-2xl bg-brand-500/10 text-brand-600 dark:text-brand-400">
-              <GraduationCap className="w-6 h-6" />
-            </div>
-            <span>CUET CGPA Calculator & Academic Analytics</span>
-          </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            Official CUET semester results, verified grade point analytics, What-If simulator, and next-semester target predictor
-          </p>
+          <PageHeading title="Academic results" description="Explore your CUET grades, semester trends, and target CGPA." />
         </div>
       </div>
 

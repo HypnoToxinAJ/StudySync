@@ -24,7 +24,7 @@ export const ProgressBar = ({ progress = 0, color = 'indigo', showLabel = true, 
         <motion.div
           initial={{ width: 0 }}
           animate={{ width: `${clamped}%` }}
-          transition={{ duration: 0.8, ease: 'easeOut' }}
+          transition={{ duration: 0.2, ease: 'easeOut' }}
           className={`h-full rounded-full ${colorMap[color] || colorMap.indigo}`}
         />
       </div>

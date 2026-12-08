@@ -1,3 +1,4 @@
+import { PageHeading } from '../components/common/PageHeading';
 import React, { useState } from 'react';
 import {
   Banknote,
@@ -86,13 +87,7 @@ export const TuitionPage = () => {
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center space-x-2">
-            <Banknote className="w-6 h-6 text-brand-500" />
-            <span>Private Tuition Tracker</span>
-          </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            Track private student classes with ordered session logs, automated salary progress, and monthly snapshots
-          </p>
+          <PageHeading title="Tuition tracker" description="Manage students, record classes, and track monthly payments." />
         </div>
 
         <button
@@ -119,7 +114,7 @@ export const TuitionPage = () => {
 
         <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
           <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider">Outstanding Pending Income</span>
-          <h3 className="text-2xl sm:text-3xl font-extrabold text-amber-500 mt-1.5">
+          <h3 className="text-2xl sm:text-3xl font-extrabold text-amber-800 dark:text-amber-300 mt-1.5">
             {formatBDT(analytics.totalOutstandingIncome)}
           </h3>
           <p className="text-xs text-slate-500 mt-1">

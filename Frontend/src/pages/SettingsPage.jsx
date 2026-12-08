@@ -1,3 +1,4 @@
+import { PageHeading } from '../components/common/PageHeading';
 import React, { useState } from 'react';
 import {
   User,
@@ -60,16 +61,10 @@ export const SettingsPage = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8 animate-fadeIn">
+    <div className="max-w-5xl space-y-8 animate-fadeIn">
       {/* Page Title */}
       <div>
-        <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center space-x-2">
-          <User className="w-6 h-6 text-brand-500" />
-          <span>Profile & Settings</span>
-        </h2>
-        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-          Manage your student avatar persona, theme appearance, navigation layout, semester reset, and data backups
-        </p>
+        <PageHeading title="Profile & settings" description="Manage your profile, workspace preferences, and semester data." />
       </div>
 
       {/* 1. AVATAR SELECTION SECTION */}
@@ -121,7 +116,7 @@ export const SettingsPage = () => {
 
           <button
             onClick={() => setIsResetConfirmOpen(true)}
-            className="flex items-center space-x-2 px-5 py-2.5 bg-rose-500/10 text-rose-600 hover:bg-rose-500/20 font-bold text-xs rounded-xl transition-all"
+            className="flex items-center space-x-2 px-5 py-2.5 bg-rose-500/10 text-rose-700 dark:text-rose-300 hover:bg-rose-500/20 font-bold text-xs rounded-xl transition-all"
           >
             <RotateCcw className="w-4 h-4" />
             <span>Clear Workspace Data</span>

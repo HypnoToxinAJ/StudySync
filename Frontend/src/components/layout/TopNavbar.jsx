@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  Search,
   Bell,
   Sun,
   Moon,
@@ -14,7 +13,7 @@ import {
   AlertCircle,
   CheckCheck
 } from 'lucide-react';
-import { format } from 'date-fns';
+import { Breadcrumbs } from './Breadcrumbs';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { useData } from '../../context/DataContext';
@@ -32,9 +31,6 @@ export const TopNavbar = ({ onOpenMobileNav, onOpenQuickAdd }) => {
   const [showNotifications, setShowNotifications] = useState(false);
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [isConfirmDismissAllOpen, setIsConfirmDismissAllOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
-
-  const todayStr = format(new Date(), 'EEEE, MMMM d, yyyy');
 
   const handleConfirmDismissAll = () => {
     dismissAllAlerts();
@@ -47,9 +43,9 @@ export const TopNavbar = ({ onOpenMobileNav, onOpenQuickAdd }) => {
   };
 
   return (
-    <header className="sticky top-0 z-20 h-16 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800 px-4 sm:px-6 flex items-center justify-between">
-      {/* Left: Mobile Toggle & Global Search */}
-      <div className="flex items-center space-x-3 flex-1 max-w-md">
+    <header className="workspace-toolbar sticky top-0 z-20 flex items-center justify-between gap-2">
+      {/* Left: Mobile menu and breadcrumbs */}
+      <div className="flex items-center gap-2 flex-1 min-w-0">
         <button
           onClick={onOpenMobileNav}
           aria-label="Open mobile menu"
@@ -58,36 +54,18 @@ export const TopNavbar = ({ onOpenMobileNav, onOpenQuickAdd }) => {
           <Menu className="w-5 h-5" />
         </button>
 
-        <div className="relative w-full hidden sm:block">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-          <input
-            type="text"
-            placeholder="Search courses, routines, tests, shortcuts..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 text-xs sm:text-sm bg-slate-100 dark:bg-slate-800/80 border border-transparent focus:border-brand-500 rounded-xl outline-none text-slate-900 dark:text-white placeholder-slate-400 transition-all"
-          />
-        </div>
+        <Breadcrumbs />
       </div>
 
-      {/* Right: Dictionary Search, Date, Quick Add, Notifications, Theme Toggle, Profile */}
+      {/* Workspace controls */}
       <div className="flex items-center space-x-2 sm:space-x-3">
         {/* Dictionary Search */}
         <DictionarySearch />
 
-        {/* Date Display */}
-        <div className="hidden xl:block text-right">
-          <p className="text-xs font-bold text-slate-900 dark:text-white">
-            {todayStr}
-          </p>
-          <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
-            Academic Session 2026
-          </p>
-        </div>
-
         {/* Quick Add Button */}
         <button
           onClick={onOpenQuickAdd}
+          aria-label="Quick add"
           className="flex items-center space-x-1.5 px-3 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-bold shadow-md shadow-brand-600/20 transition-all"
         >
           <Plus className="w-4 h-4" />
@@ -95,20 +73,25 @@ export const TopNavbar = ({ onOpenMobileNav, onOpenQuickAdd }) => {
         </button>
 
         {/* Notifications Dropdown */}
-        <div className="relative">
+        <div className="relative" onBlur={event => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setShowNotifications(false);
+        }} onKeyDown={event => {
+          if (event.key === 'Escape') { setShowNotifications(false); event.currentTarget.querySelector('button').focus(); }
+        }}>
           <button
             onClick={() => setShowNotifications(!showNotifications)}
+            aria-expanded={showNotifications}
             aria-label={`Notifications (${activeAlerts.length} unread)`}
             className="relative p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
           >
             <Bell className="w-5 h-5" />
             {activeAlerts.length > 0 && (
-              <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-rose-500 rounded-full ring-2 ring-white dark:ring-slate-900 animate-pulse" />
+              <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-rose-500 rounded-full ring-2 ring-white dark:ring-slate-900" />
             )}
           </button>
 
           {showNotifications && (
-            <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 p-4 z-50">
+            <div className="fixed left-3 right-3 top-14 sm:absolute sm:left-auto sm:top-auto sm:right-0 mt-2 sm:w-96 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 p-4 z-50">
               <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
                 <h4 className="text-sm font-bold text-slate-900 dark:text-white">
                   Notifications & Alerts ({activeAlerts.length})
@@ -185,10 +168,15 @@ export const TopNavbar = ({ onOpenMobileNav, onOpenQuickAdd }) => {
         </button>
 
         {/* User Profile Menu */}
-        <div className="relative">
+        <div className="relative" onBlur={event => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setShowProfileMenu(false);
+        }} onKeyDown={event => {
+          if (event.key === 'Escape') { setShowProfileMenu(false); event.currentTarget.querySelector('button').focus(); }
+        }}>
           <button
             onClick={() => setShowProfileMenu(!showProfileMenu)}
             aria-label="User profile menu"
+            aria-expanded={showProfileMenu}
             className="flex items-center space-x-2 p-1 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
           >
             <UserAvatar user={user} size="sm" />

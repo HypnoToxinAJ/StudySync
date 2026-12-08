@@ -91,7 +91,7 @@ export const MonthlyBudgetCard = ({
                 Monthly Student Expense Budget
               </h3>
               {isOverBudget ? (
-                <span className="px-2 py-0.5 text-[10px] font-black rounded-full bg-rose-100 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 flex items-center space-x-1">
+                <span className="px-2 py-0.5 text-[10px] font-black rounded-full bg-rose-100 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 flex items-center space-x-1">
                   <AlertTriangle className="w-3 h-3" />
                   <span>OVER BUDGET</span>
                 </span>
@@ -113,7 +113,7 @@ export const MonthlyBudgetCard = ({
                 {isOverBudget ? 'Budget Exceeded By' : 'Remaining Target'}
               </span>
               <span className={`text-base sm:text-lg font-black ${
-                isOverBudget ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'
+                isOverBudget ? 'text-rose-700 dark:text-rose-400' : 'text-emerald-800 dark:text-emerald-400'
               }`}>
                 {isOverBudget ? formatBDT(monthlySpent - budgetLimit) : formatBDT(remainingBudget)}
               </span>

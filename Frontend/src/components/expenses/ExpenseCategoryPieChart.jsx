@@ -1,3 +1,4 @@
+import { useReducedMotion } from 'framer-motion';
 import React, { useState, useMemo } from 'react';
 import {
   PieChart,
@@ -48,7 +49,7 @@ const renderActiveShape = (props) => {
         cornerRadius={8}
         style={{
           filter: 'drop-shadow(0px 4px 10px rgba(0, 0, 0, 0.15))',
-          transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)'
+          transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)'
         }}
       />
       {/* Subtle inner accent ring */}
@@ -68,6 +69,7 @@ const renderActiveShape = (props) => {
 };
 
 export const ExpenseCategoryPieChart = ({ transactions = [] }) => {
+  const reducedMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(null);
 
   // Derive expense category distribution
@@ -145,8 +147,9 @@ export const ExpenseCategoryPieChart = ({ transactions = [] }) => {
                   outerRadius={84}
                   paddingAngle={3}
                   dataKey="value"
-                  animationBegin={100}
-                  animationDuration={800}
+                  isAnimationActive={!reducedMotion}
+                  animationBegin={0}
+                  animationDuration={200}
                   animationEasing="ease-out"
                   onMouseEnter={(_, index) => setActiveIndex(index)}
                   onMouseLeave={() => setActiveIndex(null)}
