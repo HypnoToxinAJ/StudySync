@@ -35,7 +35,7 @@ export const authService = {
 
   forgotPassword: async email => unwrap(
     await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${globalThis.location.origin}${globalThis.location.pathname}#/reset-password`
+      redirectTo: `${globalThis.location.origin}/reset-password`
     })
   ),
 

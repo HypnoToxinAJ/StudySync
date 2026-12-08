@@ -384,7 +384,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   const forgotPassword = async email => {
-    const redirectTo = `${oauthRedirectUrl()}#/reset-password`;
+    const redirectTo = `${globalThis.location.origin}/reset-password`;
     const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo });
     throwIfError(error);
   };

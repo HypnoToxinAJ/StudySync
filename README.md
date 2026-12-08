@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="Frontend/public/favicon.svg" alt="StudySync logo" width="96">
+  <img src="Frontend/public/studysync-logo.png" alt="StudySync logo" width="96">
 </p>
 
 <h1 align="center">StudySync</h1>

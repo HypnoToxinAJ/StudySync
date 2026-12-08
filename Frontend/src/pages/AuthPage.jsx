@@ -112,6 +112,13 @@ export const AuthPage = () => {
             <div className="auth-switch">{isRegister ? 'Already have an account?' : 'New to StudySync?'}{' '}
               <button type="button" className="auth-link" onClick={() => setIsRegister(!isRegister)}>{isRegister ? 'Sign in' : 'Create an account'}</button>
             </div>
+            {isRegister && (
+              <p className="mt-4 text-center text-xs leading-5 text-slate-500">
+                By creating an account, you agree to the{' '}
+                <a className="auth-link" href="/terms-and-conditions">Terms and Conditions</a>{' '}
+                and <a className="auth-link" href="/privacy-policy">Privacy Policy</a>.
+              </p>
+            )}
           </div>
         </section>
         <WorkspacePreview onExplore={openDemo} />

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Sparkles,
@@ -43,6 +44,7 @@ import { attendanceService } from '../services/attendanceService';
 
 export const DashboardPage = () => {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const {
     activeAlerts,
     dismissAlert,
@@ -285,10 +287,10 @@ export const DashboardPage = () => {
       <section aria-labelledby="overview-title">
         <div className="overview-heading"><h2 id="overview-title">Semester overview</h2>{user?.semester && <span>{user.semester}</span>}</div>
         <div className="overview-grid">
-          <StatCard title="Classes today" value={todayClasses.length} subtext={todayName + ' routine'} icon={Calendar} actionLabel="View class routine" onClick={() => window.location.hash = '/routine'} />
-          <StatCard title="Attendance" value={overallAttendance.totalClasses ? overallAttendance.overallPercentage + '%' : '—'} subtext={overallAttendance.attendedClasses + ' of ' + overallAttendance.totalClasses + ' classes attended'} icon={CheckSquare} color="emerald" actionLabel="View attendance" onClick={() => window.location.hash = '/attendance'} />
-          <StatCard title="Assessments" value={upcomingAssessments.length} subtext="Upcoming assessments" icon={FileCheck2} color="amber" actionLabel="View assessments" onClick={() => window.location.hash = '/assessments'} />
-          <StatCard title="Cumulative GPA" value={trendData.length ? cgpa.toFixed(2) : '—'} subtext={totalCredits + ' completed credits'} icon={GraduationCap} color="cyan" actionLabel="View academic results" onClick={() => window.location.hash = '/cgpa'} />
+          <StatCard title="Classes today" value={todayClasses.length} subtext={todayName + ' routine'} icon={Calendar} actionLabel="View class routine" onClick={() => navigate('/routine')} />
+          <StatCard title="Attendance" value={overallAttendance.totalClasses ? overallAttendance.overallPercentage + '%' : '—'} subtext={overallAttendance.attendedClasses + ' of ' + overallAttendance.totalClasses + ' classes attended'} icon={CheckSquare} color="emerald" actionLabel="View attendance" onClick={() => navigate('/attendance')} />
+          <StatCard title="Assessments" value={upcomingAssessments.length} subtext="Upcoming assessments" icon={FileCheck2} color="amber" actionLabel="View assessments" onClick={() => navigate('/assessments')} />
+          <StatCard title="Cumulative GPA" value={trendData.length ? cgpa.toFixed(2) : '—'} subtext={totalCredits + ' completed credits'} icon={GraduationCap} color="cyan" actionLabel="View academic results" onClick={() => navigate('/cgpa')} />
         </div>
       </section>
       <div className="dashboard-panels">
@@ -369,7 +371,7 @@ export const DashboardPage = () => {
 
             <div className="mt-4 space-y-2.5">
               <a
-                href="#/focus"
+                href="/focus"
                 className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-rose-500/10 hover:border-rose-500/30 border border-slate-200/60 dark:border-slate-700/60 transition-all flex items-center justify-between group"
               >
                 <div className="flex items-center space-x-2.5">
@@ -387,7 +389,7 @@ export const DashboardPage = () => {
               </a>
 
               <a
-                href="#/math-tools"
+                href="/math-tools"
                 className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-violet-500/10 hover:border-violet-500/30 border border-slate-200/60 dark:border-slate-700/60 transition-all flex items-center justify-between group"
               >
                 <div className="flex items-center space-x-2.5">
@@ -408,14 +410,14 @@ export const DashboardPage = () => {
 
           <div className="flex space-x-2">
             <button
-              onClick={() => window.location.hash = '/math-tools'}
+              onClick={() => navigate('/math-tools')}
               className="flex-1 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center justify-center space-x-1.5"
             >
               <Calculator className="w-3.5 h-3.5" />
               <span>Math Tools</span>
             </button>
             <button
-              onClick={() => window.location.hash = '/focus'}
+              onClick={() => navigate('/focus')}
               className="flex-1 py-2.5 bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center justify-center space-x-1.5"
             >
               <Sparkles className="w-3.5 h-3.5 text-amber-400" />
@@ -491,7 +493,7 @@ export const DashboardPage = () => {
 
           <button
             type="button"
-            onClick={() => window.location.hash = '/attendance'}
+            onClick={() => navigate('/attendance')}
             className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 px-4 py-2.5 text-xs font-bold text-white transition-colors shrink-0 border-t border-slate-100 dark:border-slate-800"
           >
             <span>View Attendance</span>

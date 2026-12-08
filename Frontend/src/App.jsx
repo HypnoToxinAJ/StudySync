@@ -1,6 +1,6 @@
 import React, { lazy } from 'react';
 import { MotionConfig } from 'framer-motion';
-import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { ToastProvider } from './context/ToastContext';
@@ -10,6 +10,8 @@ import { AppShell } from './components/layout/AppShell';
 import { AuthPage } from './pages/AuthPage';
 import { ResetPasswordPage } from './pages/ResetPasswordPage';
 import { OnboardingModal } from './components/auth/OnboardingModal';
+import { TermsAndConditionsPage } from './pages/TermsAndConditionsPage';
+import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 
 const DashboardPage = lazy(() => import('./pages/DashboardPage').then(module => ({ default: module.DashboardPage })));
 const RoutinePage = lazy(() => import('./pages/RoutinePage').then(module => ({ default: module.RoutinePage })));
@@ -42,10 +44,12 @@ export const App = () => {
         <ThemeProvider>
           <ToastProvider>
             <DataProvider>
-              <HashRouter>
+              <BrowserRouter>
                 <Routes>
                   <Route path="/login" element={<AuthPage />} />
                   <Route path="/reset-password" element={<ResetPasswordPage />} />
+                  <Route path="/terms-and-conditions" element={<TermsAndConditionsPage />} />
+                  <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
 
                   <Route
                     path="/"
@@ -70,7 +74,7 @@ export const App = () => {
 
                   <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>
-              </HashRouter>
+              </BrowserRouter>
             </DataProvider>
           </ToastProvider>
         </ThemeProvider>
