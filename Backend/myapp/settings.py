@@ -39,8 +39,14 @@ ALLOWED_HOSTS = [
     if host.strip()
 ]
 
-# Unconditionally allow Render domains and internal hosts
-for domain in ['.onrender.com', 'studysync-jowq.onrender.com', 'localhost', '127.0.0.1']:
+# Allow the Render service, Vercel deployments, and internal hosts.
+for domain in [
+    '.onrender.com',
+    'studysync-jowq.onrender.com',
+    '.vercel.app',
+    'localhost',
+    '127.0.0.1',
+]:
     if domain not in ALLOWED_HOSTS:
         ALLOWED_HOSTS.append(domain)
 
